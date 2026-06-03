@@ -13,6 +13,7 @@ const APP_SHELL_FILES = [
   "./components/ArtistGrid.mjs",
   "./components/ArtistModal.mjs",
   "./components/Filters.mjs",
+  "./components/GenresSection.mjs",
   "./components/Header.mjs",
   "./components/ModeBar.mjs",
   "./components/RecommendPanel.mjs",
