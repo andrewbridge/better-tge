@@ -15,6 +15,7 @@ import ArtistModal from "./ArtistModal.mjs";
 import SettingsModal from "./SettingsModal.mjs";
 import RecommendPanel from "./RecommendPanel.mjs";
 import TracksSection from "./TracksSection.mjs";
+import GenresSection from "./GenresSection.mjs";
 import SwitchToNowButton from "./SwitchToNowButton.mjs";
 
 glob`
@@ -67,7 +68,7 @@ const appCls = css`
 
 export default {
   name: "App",
-  components: { Header, ModeBar, VenueBar, ArtistGrid, ArtistModal, SettingsModal, RecommendPanel, TracksSection, SwitchToNowButton },
+  components: { Header, ModeBar, VenueBar, ArtistGrid, ArtistModal, SettingsModal, RecommendPanel, TracksSection, GenresSection, SwitchToNowButton },
   setup() {
     signalDOMReady();
 
@@ -77,7 +78,7 @@ export default {
     const defaultDay = festivalDayFor(Date.now()) || DAY_ORDER[0];
     const mode = ref(defaultDay);
     persistRef(mode, "mode", false);
-    const validModes = new Set([...DAY_ORDER, "shortlist", "tracks"]);
+    const validModes = new Set([...DAY_ORDER, "shortlist", "tracks", "genres"]);
     if (!validModes.has(mode.value)) mode.value = defaultDay;
 
     const selectedVenue = ref("");
@@ -154,6 +155,7 @@ export default {
       showSwitchToNow,
       switchToNow,
       filteredArtists,
+      filterOptions,
       shortlistSet,
       getVisibleGigs,
       toggleShortlist,
@@ -193,6 +195,16 @@ export default {
           <TracksSection
             :tracks="tracks"
             :artists="artists"
+            :now-ms="nowMs"
+            :shortlist-set="shortlistSet"
+            @open-artist="selectedArtist = $event"
+          />
+        </template>
+
+        <template v-else-if="mode === 'genres'">
+          <GenresSection
+            :artists="artists"
+            :genre-options="filterOptions.genre_options"
             :now-ms="nowMs"
             :shortlist-set="shortlistSet"
             @open-artist="selectedArtist = $event"
